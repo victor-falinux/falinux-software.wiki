@@ -483,3 +483,10 @@ $ hexdump -C decrypted
 00000005
 ```
 
+# 참고
+
+[DigitalOcean - OpenSSL Essentials: Working with SSL Certificates, Private Keys and CSRs](https://www.digitalocean.com/community/tutorials/openssl-essentials-working-with-ssl-certificates-private-keys-and-csrs)
+
+[IBM Knowledge Center - Cryptographic security protocols: SSL and TLS](https://www.ibm.com/support/knowledgecenter/en/SSFKSJ_7.1.0/com.ibm.mq.doc/sy10630_.htm)
+
+[OpenSSL - crypto library](https://www.openssl.org/docs/manmaster/man3/)
