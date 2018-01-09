@@ -10,6 +10,12 @@
 $ git clone https://github.com/victor-falinux/falinux-software.wiki.git wiki
 ```
 
+혹은
+
+```
+$ git clone git@github.com:victor-falinux/falinux-software.wiki.git wiki
+```
+
 주제를 관통하는 영단어(예: OpenSSL)를 정하고 해당 영단어로 디렉터리를 만든다. 각 디렉터리는 해당 주제 담당자가 관리한다.
 
 ```
