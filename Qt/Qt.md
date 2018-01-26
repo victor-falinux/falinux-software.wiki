@@ -30,7 +30,7 @@ Target packages  --->
 
 # Qt EGLFS
 
-[**Qt**](#Qt)를 선행하고 진행한다.
+[**Qt**](#qt)를 선행하고 진행한다.
 
 i.MX6 GPU Vivante 모듈을 탑재한 커널을 사용하거나 [**Kernel Module for i.MX6 GPU with Buildroot**](#Kernel-Module-for-i.MX6-GPU-with-Buildroot)를 병행해야 한다.
 
