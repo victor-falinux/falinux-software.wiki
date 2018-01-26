@@ -32,7 +32,7 @@ Target packages  --->
 
 [**Qt**](#Qt)를 선행하고 진행한다.
 
-i.MX6 GPU Vivante 모듈을 탑재한 커널을 사용하거나 [**Kernel Module for i.MX6 GPU with Buildroot**](#Kernel Module for i.MX6 GPU with Buildroot)를 병행해야 한다.
+i.MX6 GPU Vivante 모듈을 탑재한 커널을 사용하거나 [**Kernel Module for i.MX6 GPU with Buildroot**](#Kernel-Module-for-i.MX6-GPU-with-Buildroot)를 병행해야 한다.
 
 ```
 Target packages  --->
@@ -57,7 +57,7 @@ Target packages  --->
 
 # Qt Multimedia
 
-[**Qt EGLFS**](#Qt EGLFS)와 [**Kernel with Buildroot**](#Kernel with Buildroot)를 선행하고 진행한다.
+[**Qt EGLFS**](#Qt-EGLFS)와 [**Kernel with Buildroot**](#Kernel-with-Buildroot)를 선행하고 진행한다.
 
 ```
 Target packages  --->
@@ -123,7 +123,7 @@ $ export LINUX_OVERRIDE_SRCDIR=/work/qt-imja/kernel/linux-imx6_3.10.53
 
 # Kernel Module for i.MX6 GPU with Buildroot
 
-[**Kernel with Buildroot**](#Kernel with Buildroot)를 선행하고 진행
+[**Kernel with Buildroot**](#Kernel-with-Buildroot)를 선행하고 진행
 
 ```
 Target packages  --->
