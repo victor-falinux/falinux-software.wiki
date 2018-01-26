@@ -1,0 +1,140 @@
+Buildroot를 이용해서 i.MX6에 Qt, 그리고 관련된 하드웨어 가속을 사용하도록 설정하는 방법을 설명한다. Buildroot 버전은 2017.02.9(LTS)를 사용했다.
+
+# Qt
+
+간단한 GUI를 구현하기에 충분하다.
+
+```
+Target packages  --->
+    Fonts, cursors, icons, sounds and themes  --->
+    [*] DejaVu fonts
+    [*]   mono fonts
+    [*]   sans fonts
+    [*]   serif fonts
+    [*]   sans condensed fonts
+    [*]   serif condensed fonts
+    Graphic libraries and applications (graphic/text)  --->
+    [*] Qt5  --->
+            Qt5 version (LTS (5.6))  --->
+        -*- qt5base
+        [*]   Approve free license
+        [*]   Compile and install examples (with code)
+        [*]   gui module
+        [*]     widgets module
+        [*]     fontconfig support
+        [*]     GIF support
+        [*]     JPEG support
+        [*]     PNG support
+        [*]     Enable Tslib support
+```
+
+# Qt EGLFS
+
+[**Qt**](#Qt)를 선행하고 진행한다.
+
+i.MX6 GPU Vivante 모듈을 탑재한 커널을 사용하거나 [**Kernel Module for i.MX6 GPU with Buildroot**](#Kernel Module for i.MX6 GPU with Buildroot)를 병행해야 한다.
+
+```
+Target packages  --->
+    Graphic libraries and applications (graphic/text)  --->
+    [*] Qt5  --->
+        -*- qt5base
+        (-device linux-imx6-g++) Custom configuration options
+        [*]   gui module
+		-*-     widgets module
+		-*-     OpenGL support
+		          OpenGL API (OpenGL ES 2.0+)  --->
+		[*]     eglfs support
+		(eglfs) Default graphical platform
+    Hardware handling  --->
+    [*] Freescale i.MX libraries  --->
+        	i.MX platform (imx6q)  --->
+        [*] imx-gpu-viv
+        [*]   install examples
+```
+
+필요하면 여기에 `qt53d`나 `opengl module`을 추가한다.
+
+# Qt Multimedia
+
+[**Qt EGLFS**](#Qt EGLFS)와 [**Kernel with Buildroot**](#Kernel with Buildroot)를 선행하고 진행한다.
+
+```
+Target packages  --->
+    Audio and video applications  --->
+    [*] gstreamer 1.x
+    -*-   gst1-plugins-base  --->
+    	[*] audioconvert (mandatory for audio playback)
+    	[*] playback
+    	[*] audioresample (mandatory for audio playback)
+        [*] alsa (mandatory for audio playback)
+    [*]   gst1-plugins-good  --->
+        [*] audioparsers
+        [*] autodetect
+        [*] avi (*.avi video)
+        [*] isomp4
+        [*] matroska
+    [*]   gst1-plugins-bad  --->
+        [*] videoparsers
+    [*]   gst1-imx  --->
+    	[*] imxipu
+        [*] uniaudiodec		
+        [*] imxvpu
+    Graphic libraries and applications (graphic/text)  --->
+    [*] Qt5  --->
+        [*] qt5multimedia
+        [*] qt5quickcontrols
+        [*] qt5quickcontrols2
+    Hardware handling  --->
+    [*] Freescale i.MX libraries  --->
+        [*] imx-codec
+        [*] imx-vpu
+    Libraries  --->
+        Multimedia  --->
+        [*] libimxvpuapi
+```
+
+멀티미디어 관련해서 Qt C++은 하드웨어 가속을 사용하지 않는다. 하드웨어 가속은 Qt Quick으로 구현해야 동작한다.
+
+# Kernel with Buildroot
+
+커널을 따로 빌드하지 않고 Buildroot에서 빌드하도록 한다.
+
+```
+Kernel  --->
+[*] Linux Kernel
+      Kernel version (Custom version)  --->
+(3.10.53) Kernel version
+      Kernel configuration (Using an in-tree defconfig file)  --->
+(imx_v7_imja) Defconfig name
+      Kernel binary format (uImage)  --->
+      Kernel compression format (gzip compression)  --->
+(0x10008000) load address (for 3.7+ multi-platform image)
+[*]   Build a Device Tree Blob (DTB)
+        Device tree source (Use a device tree present in the kernel)  --->
+(imx6q-terra-imja) Device Tree Source file names
+```
+
+빌드 전에 환경 변수 **LINUX_OVERRIDE_SRCDIR**를 커널 소스 코드 파일 경로로 설정한다.
+
+```
+$ export LINUX_OVERRIDE_SRCDIR=/work/qt-imja/kernel/linux-imx6_3.10.53
+```
+
+# Kernel Module for i.MX6 GPU with Buildroot
+
+[**Kernel with Buildroot**](#Kernel with Buildroot)를 선행하고 진행
+
+```
+Target packages  --->
+    Hardware handling  --->
+    [*] Freescale i.MX libraries  --->
+    	[*] kernel-module-imx-gpu-viv
+```
+
+모듈 탑재는 아래와 같다.
+
+```
+$ modprobe galcore
+```
+
