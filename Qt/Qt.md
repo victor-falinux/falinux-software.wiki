@@ -21,11 +21,24 @@ Target packages  --->
         [*]   Compile and install examples (with code)
         [*]   gui module
         [*]     widgets module
+        (linuxfb) Default graphical platform
         [*]     fontconfig support
         [*]     GIF support
         [*]     JPEG support
         [*]     PNG support
         [*]     Enable Tslib support
+```
+
+이 환경대로면 예시 프로그램이 루트 파일 시스템에 포함된다. 아래 명령으로 실행해보자.
+
+```
+$ /usr/lib/qt/examples/gui/analogclock/analogclock
+```
+
+혹은
+
+```
+$ /usr/lib/qt/examples/widgets/painting/concentriccircles/concentriccircles
 ```
 
 # Qt EGLFS
@@ -54,6 +67,32 @@ Target packages  --->
 ```
 
 필요하면 여기에 `qt53d`나 `opengl module`을 추가한다.
+
+하드웨어 가속을 시험하려면 아래 명령을 실행해보자.
+
+```
+$ /usr/share/examples/viv_samples/vdk/tutorial7
+```
+
+EGLFS를 시험하려면 아래 명령을 실행한다.
+
+```
+$ /usr/lib/qt/examples/gui/analogclock/analogclock -platform eglfs
+```
+
+이 문서를 잘 따랐다면 실행 인자 `-platform eglfs`는 없어도 된다. 단지 EGLFS가 제대로 동작하는지 확인하는 용도다.
+
+OpenGL을 시험하려면 아래처럼 명령한다.
+
+```
+$ /usr/lib/qt/examples/opengl/hellowindow/hellowindow
+```
+
+Qt 3D를 시험하려면 아래처럼 명령한다.
+
+```
+$ /usr/lib/qt/examples/qt3d/wireframe/wireframe
+```
 
 # Qt Multimedia
 
@@ -95,6 +134,12 @@ Target packages  --->
 ```
 
 멀티미디어 관련해서 Qt C++은 하드웨어 가속을 사용하지 않는다. 하드웨어 가속은 Qt Quick으로 구현해야 동작한다.
+
+시험하려면 아래처럼 명령한다.
+
+```
+$ /usr/lib/qt/examples/multimedia/video/qmlvideo/qmlvideo
+```
 
 # Kernel with Buildroot
 
