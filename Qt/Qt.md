@@ -43,6 +43,8 @@ $ /usr/lib/qt/examples/widgets/painting/concentriccircles/concentriccircles
 
 # Qt EGLFS
 
+EGLFS이 무엇인지는 [Qt for Embedded Linux](http://doc.qt.io/qt-5/embedded-linux.html) 참조.
+
 [**Qt**](#qt)를 선행하고 진행한다.
 
 i.MX6 GPU Vivante 모듈을 탑재한 커널을 사용하거나 [**Kernel Module for i.MX6 GPU with Buildroot**](#kernel-module-for-imx6-gpu-with-buildroot)를 병행해야 한다.
