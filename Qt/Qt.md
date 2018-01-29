@@ -56,14 +56,14 @@ Target packages  --->
         -*- qt5base
         (-device linux-imx6-g++) Custom configuration options
         [*]   gui module
-		-*-     widgets module
-		-*-     OpenGL support
-		          OpenGL API (OpenGL ES 2.0+)  --->
-		[*]     eglfs support
-		(eglfs) Default graphical platform
+        -*-     widgets module
+        -*-     OpenGL support
+                  OpenGL API (OpenGL ES 2.0+)  --->
+        [*]     eglfs support
+        (eglfs) Default graphical platform
     Hardware handling  --->
     [*] Freescale i.MX libraries  --->
-        	i.MX platform (imx6q)  --->
+            i.MX platform (imx6q)  --->
         [*] imx-gpu-viv
         [*]   install examples
 ```
