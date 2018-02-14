@@ -1,2 +1,2 @@
 ![](https://raw.githubusercontent.com/wiki/victor-falinux/falinux-software/Crypto/Crypto_01.png)
-장치 A에서 장치 B로 데이터를 전송할 때 손실을 확인하기 위해 CRC 또는 MD5를 사용하며 데이터 무경성을 검사하며, 외부 노출을 막기 위해 전송 데이터를 암호화하고 수신측에서 복화화하는 과정을 거친다.
+▲ 장치 A에서 장치 B로 데이터를 전송할 때 손실을 확인하기 위해 CRC 또는 MD5를 사용하며 데이터 무경성을 검사하며, 외부 노출을 막기 위해 전송 데이터를 암호화하고 수신측에서 복화화하는 과정을 거친다.
